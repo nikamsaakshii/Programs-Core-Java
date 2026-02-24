@@ -1,0 +1,42 @@
+package abstraction;
+
+interface MyInterface
+{
+	 static void testStatic()
+	 {
+		 System.out.println("Static method called");
+	 }
+	 private void testPrivate()
+	 {
+		 System.out.println("private method called");
+	 }
+	 default void testDefault()
+	 {
+		 testPrivate();
+		 System.out.println("Deafault method called");
+	 }
+	 public void display();
+}
+class Myclass implements MyInterface
+{
+	public void display()
+	{
+		System.out.println("display method called");
+	}
+}
+	 
+public class InterfaceMethods {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		MyInterface.testStatic(); 
+		MyInterface m = new Myclass();
+		m.testDefault();
+		m.display();
+		
+		
+		
+
+	}
+
+}
